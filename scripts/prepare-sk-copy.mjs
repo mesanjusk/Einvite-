@@ -1,0 +1,2 @@
+import {spawnSync} from 'node:child_process';import {mkdirSync} from 'node:fs';import {fileURLToPath} from 'node:url';
+if(process.env.SK_MIGRATION_COPY==='1'){const folder=fileURLToPath(new URL('./sk-migration-driver/',import.meta.url));mkdirSync(folder,{recursive:true});const result=spawnSync('npm',['install','--prefix',folder,'--no-save','--no-package-lock','--ignore-scripts','mongodb@6.20.0'],{stdio:'inherit'});if(result.status!==0)console.error('SK_MIGRATION_BLOCKED MongoDB driver installation failed');}
