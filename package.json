@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "prisma generate && node scripts/db-sync.mjs && next build",
-    "start": "next start",
+    "build": "prisma generate && node scripts/db-sync.mjs && node scripts/prepare-sk-copy.mjs && next build",
+    "start": "node scripts/start-with-sk-copy.mjs",
     "lint": "eslint",
     "format": "prettier --write .",
     "postinstall": "prisma generate",
